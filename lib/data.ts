@@ -147,6 +147,8 @@ export type Project = {
   metric?: { v: string; l: string };
   tags: string[];
   feature?: boolean;
+  href?: string;
+  linkLabel?: string;
 };
 
 export const projects: Project[] = [
@@ -157,6 +159,8 @@ export const projects: Project[] = [
     feature: true,
     desc: 'A Claude Code plugin marketplace that takes a business problem from discovery and ML formulation through read-only data connection, evidence-led EDA, model selection and an interactive experiment-history DAG. Seven stages are implemented; the modelling-solution agent is explicitly planned.',
     tags: ['Claude Code plugins', 'EDA', 'Model selection', 'Experiment DAG', 'Human-in-the-loop'],
+    href: 'https://github.com/abhinavkaushikl/Data_scientist_Workflows',
+    linkLabel: 'Explore repository',
   },
   {
     name: 'EvalLoop · Agent Evaluation Harness',
@@ -164,6 +168,8 @@ export const projects: Project[] = [
     status: 'Milestone 0',
     desc: 'A standalone evaluation planner that maps the situation to appropriate evaluation techniques from a curated methodology corpus. Its current milestone focuses on deciding what should be evaluated and what evidence is still missing; execution and statistics are later milestones.',
     tags: ['Agent evaluation', '73 techniques', 'Statistical rigour', 'Python'],
+    href: 'https://github.com/abhinavkaushikl/Agent_eval_harness_engine',
+    linkLabel: 'Explore repository',
   },
   {
     name: 'Website Security Assessment Agent',
@@ -171,6 +177,8 @@ export const projects: Project[] = [
     status: 'Built',
     desc: 'A browser-based, evidence-led assessment system driven by a 144-control rule pack. It collects evidence, evaluates controls, measures performance across network profiles and reports UNKNOWN rather than inventing verdicts when a control cannot be proven.',
     tags: ['Playwright', 'LLM-assisted analysis', '144 controls', 'Evidence-based'],
+    href: 'https://github.com/abhinavkaushikl/vulnearability_security_agents',
+    linkLabel: 'Explore repository',
   },
   {
     name: 'ATS Resume Automation',
@@ -178,6 +186,8 @@ export const projects: Project[] = [
     status: 'Built',
     desc: 'Tailors an ATS-friendly resume and cover letter from a job description while preserving the base resume. The pipeline proposes additions, checks facts, removes unsupported numeric claims and produces PDF and LaTeX outputs.',
     tags: ['LLM workflow', 'Resume automation', 'Fact checking', 'PDF'],
+    href: 'https://github.com/abhinavkaushikl/ATS_resume_automation',
+    linkLabel: 'Explore repository',
   },
   {
     name: 'LendHub',
@@ -185,6 +195,8 @@ export const projects: Project[] = [
     status: 'In progress',
     desc: 'An equipment-rental platform built as an end-to-end product, connecting the product experience with its APIs and operational workflows.',
     tags: ['Product engineering', 'Platform', 'Full-stack'],
+    href: 'https://www.lendhub.in/',
+    linkLabel: 'Visit product',
   },
 ];
 
