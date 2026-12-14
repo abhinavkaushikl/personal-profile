@@ -109,12 +109,22 @@ function Card({ p }: { p: Project }) {
             </span>
           ))}
         </div>
+        {p.href && (
+          <a
+            href={p.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex w-fit items-center gap-2 text-sm font-medium text-ion transition-colors hover:text-star"
+          >
+            {p.linkLabel ?? 'Explore project'} <span aria-hidden>↗</span>
+          </a>
+        )}
       </div>
     </Tilt>
   );
 }
 
-const SPANS = ['md:col-span-4', 'md:col-span-2', 'md:col-span-3', 'md:col-span-3'];
+const SPANS = ['md:col-span-6', 'md:col-span-3', 'md:col-span-3', 'md:col-span-3', 'md:col-span-3'];
 
 export default function Payload() {
   return (
