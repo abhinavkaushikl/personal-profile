@@ -6,65 +6,58 @@ import SectionHeader from './ui/SectionHeader';
 import Reveal from './ui/Reveal';
 import Tilt from './ui/Tilt';
 
-const BRANCHES = [
-  'M200 270 C200 235 200 205 200 175',
-  'M200 175 C198 140 160 128 132 102',
-  'M200 175 C202 140 240 128 268 102',
-  'M200 175 C202 135 200 100 200 62',
-  'M132 102 C120 82 98 70 78 52',
-  'M132 102 C136 82 150 66 160 44',
-  'M268 102 C264 82 250 66 240 44',
-  'M268 102 C280 82 302 70 322 52',
-];
-const NODES: [number, number][] = [
-  [200, 270], [200, 175], [132, 102], [268, 102], [200, 62], [78, 52], [160, 44], [240, 44], [322, 52],
+const FLOW_STEPS = [
+  { x: 42, y: 62, n: '01', label: 'SCREEN' },
+  { x: 147, y: 62, n: '02', label: 'FORMULATE' },
+  { x: 252, y: 62, n: '03', label: 'EXPLAIN' },
+  { x: 357, y: 62, n: '04', label: 'CONNECT' },
+  { x: 357, y: 166, n: '05', label: 'EDA' },
+  { x: 252, y: 166, n: '06', label: 'MODEL*' },
+  { x: 147, y: 166, n: '07', label: 'DECIDE' },
+  { x: 42, y: 166, n: '08', label: 'EXPERIMENT DAG' },
 ];
 
-function ThinkTreeViz() {
+function WorkflowViz() {
   return (
-    <svg viewBox="0 0 400 290" className="h-[200px] w-full md:h-[240px]" aria-hidden>
+    <svg viewBox="0 0 400 220" className="h-[200px] w-full md:h-[240px]" role="img" aria-label="Eight-stage data science workflow; the modelling solution stage is planned">
       <defs>
-        <linearGradient id="branch" gradientUnits="userSpaceOnUse" x1="0" y1="290" x2="0" y2="20">
-          <stop offset="0%" stopColor="#F5F6FA" stopOpacity="0.15" />
+        <linearGradient id="workflow-line" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#5EE8F5" stopOpacity="0.2" />
           <stop offset="100%" stopColor="#5EE8F5" stopOpacity="0.9" />
         </linearGradient>
       </defs>
-      {BRANCHES.map((d, i) => (
-        <motion.path
-          key={d}
-          d={d}
-          fill="none"
-          stroke="url(#branch)"
-          strokeWidth={1.4}
-          strokeLinecap="round"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true, margin: '-15% 0px' }}
-          transition={{ duration: 1.4, delay: 0.2 + (i < 4 ? i * 0.12 : 0.6 + (i - 4) * 0.1), ease: [0.65, 0, 0.35, 1] }}
-        />
-      ))}
-      {NODES.map(([x, y], i) => (
+      <motion.path
+        d="M42 62 H357 V166 H42"
+        fill="none"
+        stroke="url(#workflow-line)"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeDasharray="5 7"
+        initial={{ pathLength: 0, opacity: 0 }}
+        whileInView={{ pathLength: 1, opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 2.2, ease: [0.65, 0, 0.35, 1] }}
+      />
+      <path d="M349 158 L357 166 L365 158" fill="none" stroke="#5EE8F5" strokeOpacity="0.7" strokeWidth="1.4" />
+      {FLOW_STEPS.map((step, i) => (
         <motion.g
-          key={i}
-          initial={{ opacity: 0, scale: 0 }}
+          key={step.n}
+          initial={{ opacity: 0, scale: 0.7 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.5 + i * 0.1, type: 'spring', stiffness: 200, damping: 14 }}
-          style={{ transformOrigin: `${x}px ${y}px` }}
+          transition={{ delay: 0.18 + i * 0.11, type: 'spring', stiffness: 180, damping: 16 }}
+          style={{ transformOrigin: `${step.x}px ${step.y}px` }}
         >
-          <circle cx={x} cy={y} r={i === 0 ? 5 : 3.5} fill={i > 4 ? '#5EE8F5' : '#F5F6FA'} />
-          {i > 4 && (
-            <circle cx={x} cy={y} r={10} fill="none" stroke="#5EE8F5" strokeOpacity={0.4}>
-              <animate attributeName="r" values="4;14;4" dur={`${2.4 + i * 0.3}s`} repeatCount="indefinite" />
-              <animate attributeName="stroke-opacity" values="0.6;0;0.6" dur={`${2.4 + i * 0.3}s`} repeatCount="indefinite" />
-            </circle>
-          )}
+          <circle cx={step.x} cy={step.y} r="15" fill="#0B1119" stroke={i === 5 ? '#FFB86B' : '#5EE8F5'} strokeOpacity={i === 5 ? 0.65 : 0.8} />
+          <text x={step.x} y={step.y + 3.5} fill={i === 5 ? '#FFB86B' : '#EAFBFD'} fontSize="9" textAnchor="middle" fontFamily="monospace">{step.n}</text>
+          <text x={step.x} y={step.y + (i < 4 ? 31 : -27)} fill={i === 5 ? '#FFB86B' : '#F5F6FA'} fillOpacity="0.7" fontSize="8.5" textAnchor="middle" letterSpacing="1" fontFamily="monospace">{step.label}</text>
+          {i === 5 && <text x={step.x} y={step.y + 42} fill="#FFB86B" fillOpacity="0.65" fontSize="7" textAnchor="middle" fontFamily="monospace">PLANNED</text>}
         </motion.g>
       ))}
+      <text x="200" y="213" fill="#F5F6FA" fillOpacity="0.35" fontSize="8" textAnchor="middle" letterSpacing="2" fontFamily="monospace">HUMAN FEEDBACK · BEFORE / AFTER EVERY STAGE</text>
     </svg>
   );
 }
-
 function Status({ s }: { s: string }) {
   const live = s === 'Live' || s === 'In flight';
   return (
@@ -88,7 +81,7 @@ function Card({ p }: { p: Project }) {
       </div>
       {p.feature && (
         <div className="mt-6" style={{ transform: 'translateZ(50px)' }}>
-          <ThinkTreeViz />
+          <WorkflowViz />
         </div>
       )}
       <div className="mt-auto pt-10" style={{ transform: 'translateZ(40px)' }}>
@@ -132,9 +125,9 @@ export default function Payload() {
       <div className="shell">
         <SectionHeader
           index="04"
-          label="Payload — launched"
-          title={<>Things I&apos;ve put<br />into orbit.</>}
-          kicker="Side missions and live systems — agents, evals and a non-profit built for learners who think differently."
+          label="Selected work — built end to end"
+          title={<>Ideas turned into<br />working systems.</>}
+          kicker="A selection of applied AI, data-science tooling, agent evaluation and product engineering — from research workflows to real products."
         />
         <div className="grid gap-5 md:grid-cols-6">
           {projects.map((p, i) => (
